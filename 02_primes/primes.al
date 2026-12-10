@@ -14,7 +14,7 @@ is_prime := fn(n : u64) -> bool {
   true
 }
 
-_start := fn() {
+main := fn() {
   mut count : u64 = 0
   mut i : u64 = 2
   unchecked {

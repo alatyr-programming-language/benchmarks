@@ -52,7 +52,7 @@ run := fn(in out long_ar : Arena, in out scratch : Arena, max_depth : u64) {
   long_ar.close()
 }
 
-_start := fn() {
+main := fn() {
   long_mem := std::os::arena(ARENA_BYTES).expect("bintrees: cannot map the long-lived arena")
   scratch_mem := std::os::arena(ARENA_BYTES).expect("bintrees: cannot map the scratch arena")
   mut long_ar := long_mem.region()
@@ -60,5 +60,4 @@ _start := fn() {
   run(long_ar, scratch, MAX_DEPTH)
   fs := std::os::free(scratch_mem)
   fl := std::os::free(long_mem)
-  exit(0)
 }

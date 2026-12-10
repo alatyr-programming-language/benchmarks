@@ -1,7 +1,7 @@
 fmt := std::fmt
 vec := alloc::vec
 
-_start := fn() {
+main := fn() {
   n : u64 = 10000000
   mut osar := std::os::arena(81000000).expect("arraysum: cannot map the arena")
   mut ar := osar.region()
@@ -20,7 +20,7 @@ _start := fn() {
         sum += x
       }
     }
-    f := v.free()
+    v.free()
   }
   fa := std::os::free(osar)
   fmt::print("sum = {}\n", sum)

@@ -24,7 +24,7 @@ blur := fn(src : Slice(u32), dst : Slice(u32)) {
   }
 }
 
-_start := fn() {
+main := fn() {
   mut mem := std::os::arena(2 * W * H * 4 + 4096).expect("blur: cannot map the image arena")
   mut ar := mem.region()
   mut total : u64 = 0
@@ -58,8 +58,8 @@ _start := fn() {
       total += u64(sa[j])
       j += 1
     }
-    fb := b.free()
-    fa := a.free()
+    b.free()
+    a.free()
   }
   fm := std::os::free(mem)
   fmt::print("sum = {}\n", total)
