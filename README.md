@@ -207,9 +207,9 @@ Every benchmark has all ten languages; none is missing.
   sources are idiomatically formatted and carry no explanatory comments, except two one-line
   pointers in `06_blur/blur.al` to the open compiler issues (#1925, #445) its workarounds
   stand in for; the other remaining workarounds (compiler#991, #993, #994) carry no comment.
-  Among them, the trailing `exit(0)` in `hello`, `primes`, `arraysum` and `blur`: a `main` with no
-  result already exits with `0` (TOOL-31), but one that ends in `std::fmt::print` fails at link
-  (compiler#2065).
+  One more stands in for compiler#2065: the trailing `exit(0)` in `hello`, `primes`, `arraysum` and
+  `blur`. A `main` with no result already exits with `0` (TOOL-31), but one that ends in
+  `std::fmt::print` fails at link.
 - The Alatyr sources target the current reference compiler surface:
   `std::fmt`, `std::os::arena`, `alloc::vec`, and the region mechanism (`Arena`, `Handle(T)`,
   `@alloc`, `get`, `close`). The specification's v1 standard-library
