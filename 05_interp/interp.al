@@ -63,13 +63,13 @@ gen := fn(in out g : Gen, in out ar : Arena, depth : u64) -> Handle(Expr) {
 eval := fn(ar : Arena, h : Handle(Expr), in vars : [u64; 4]) -> u64 {
   e : Expr = deref(get(Expr, ar, h))
   match e {
-    Expr.Const(v) => v,
-    Expr.Var(k) => vars[k],
-    Expr.Add(b) => (eval(ar, b.lhs, vars) + eval(ar, b.rhs, vars)) & MASK,
-    Expr.Sub(b) => (eval(ar, b.lhs, vars) + MASK + 1 - eval(ar, b.rhs, vars)) & MASK,
-    Expr.Mul(b) => (eval(ar, b.lhs, vars) * eval(ar, b.rhs, vars)) & MASK,
-    Expr.Lt(b) => if eval(ar, b.lhs, vars) < eval(ar, b.rhs, vars) { 1 } else { 0 },
-    Expr.If(c) => if eval(ar, c.test, vars) != 0 { eval(ar, c.then, vars) } else { eval(ar, c.other, vars) },
+    Expr.Const(v) => v
+    Expr.Var(k) => vars[k]
+    Expr.Add(b) => (eval(ar, b.lhs, vars) + eval(ar, b.rhs, vars)) & MASK
+    Expr.Sub(b) => (eval(ar, b.lhs, vars) + MASK + 1 - eval(ar, b.rhs, vars)) & MASK
+    Expr.Mul(b) => (eval(ar, b.lhs, vars) * eval(ar, b.rhs, vars)) & MASK
+    Expr.Lt(b) => if eval(ar, b.lhs, vars) < eval(ar, b.rhs, vars) { 1 } else { 0 }
+    Expr.If(c) => if eval(ar, c.test, vars) != 0 { eval(ar, c.then, vars) } else { eval(ar, c.other, vars) }
   }
 }
 
@@ -92,10 +92,9 @@ run := fn(in out ar : Arena) {
   ar.close()
 }
 
-_start := fn() {
+main := fn() {
   mem := std::os::arena(1024 * 1024).expect("interp: cannot map the program arena")
   mut ar := mem.region()
   run(ar)
   fm := std::os::free(mem)
-  exit(0)
 }

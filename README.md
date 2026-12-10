@@ -131,8 +131,8 @@ Write a single `Hello, world!` line and exit. There is essentially no compute,
 so **Time** is dominated by process startup: a few milliseconds for the scripted
 languages' interpreter launch, effectively zero for the compiled ones — and
 **Mem** shows each runtime's baseline footprint with nothing allocated. The default Alatyr artifact
-uses raw startup with no libc or managed runtime: it goes straight to
-`_start`, so it posts the smallest binary and the lowest RSS.
+uses raw startup with no libc or managed runtime: the compiler's entry prologue calls
+`main` directly, so it posts the smallest binary and the lowest RSS.
 
 ### `primes` — CPU
 
@@ -207,6 +207,9 @@ Every benchmark has all ten languages; none is missing.
   sources are idiomatically formatted and carry no explanatory comments, except two one-line
   pointers in `06_blur/blur.al` to the open compiler issues (#1925, #445) its workarounds
   stand in for; the other remaining workarounds (compiler#991, #993, #994) carry no comment.
+  Among them, the trailing `exit(0)` in `hello`, `primes`, `arraysum` and `blur`: a `main` with no
+  result already exits with `0` (TOOL-31), but one that ends in `std::fmt::print` fails at link
+  (compiler#2065).
 - The Alatyr sources target the current reference compiler surface:
   `std::fmt`, `std::os::arena`, `alloc::vec`, and the region mechanism (`Arena`, `Handle(T)`,
   `@alloc`, `get`, `close`). The specification's v1 standard-library
